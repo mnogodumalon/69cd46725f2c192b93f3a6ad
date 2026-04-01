@@ -1,0 +1,15 @@
+- Firmenstammdaten (firmenstammdaten): firmenname[string/text], rechtsform[string/text], strasse[string/text], hausnummer[string/text], plz[string/text], ort[string/text], land[string/text], telefon[string/tel], email[string/email], steuernummer[string/text], ust_idnr[string/text], kleinunternehmer[bool], bankname[string/text], iban[string/text], bic[string/text], standard_steuersatz[number], standard_zahlungsziel[number], standard_rechnungstext[string/textarea]
+- Kunden (kunden): ansprechpartner_vorname[string/text], ansprechpartner_nachname[string/text], kunden_strasse[string/text], kunden_hausnummer[string/text], kunden_plz[string/text], kunden_ort[string/text], kunden_land[string/text], kunden_email[string/email], kunden_telefon[string/tel], zahlungsziel_tage[number], kunden_bemerkungen[string/textarea], firmenname_kunde[string/text]
+- Pumpen & Anlagen (pumpen_&_anlagen): kunde_ref[applookup/select], bezeichnung[string/text], hersteller[string/text], typ_modell[string/text], seriennummer[string/text], baujahr[string/text], standort[string/text], pumpen_bemerkungen[string/textarea]
+  → kunde_ref links to app_id 69cd463e8fe510d6ad98a894
+- Aufträge (auftraege): auftrag_kunde[applookup/select], auftrag_pumpe[applookup/select], auftragsdatum[date/date], auftrag_status[lookup/select], fehlerbeschreibung[string/textarea], diagnose[string/textarea], notiz_intern[string/textarea], dokumente_fotos[file]
+  → auftrag_kunde links to app_id 69cd463e8fe510d6ad98a894
+  → auftrag_pumpe links to app_id 69cd4640679c66b1a70f1577
+- Leistungen (leistungen): leistung_auftrag[applookup/select], leistungsart[lookup/radio], leistung_beschreibung[string/textarea], leistung_datum[date/date], monteur[string/text], menge[number], einheit[lookup/select], einzelpreis_netto[number], steuersatz[lookup/select], zeilensumme_netto[number]
+  → leistung_auftrag links to app_id 69cd46413dafe6b8c6296994
+- Rechnungen (rechnungen): rechnungsnummer[string/text], rechnung_kunde[applookup/select], rechnung_auftrag[applookup/select], rechnungsdatum[date/date], leistungsdatum_text[string/text], zahlungsziel_datum[date/date], rechnung_status[lookup/select], mahnstatus[lookup/select], summe_netto[number], summe_ust[number], summe_brutto[number], zahlungsdatum[date/date], zahlungsart[lookup/select], rechnung_bemerkungen[string/textarea]
+  → rechnung_kunde links to app_id 69cd463e8fe510d6ad98a894
+  → rechnung_auftrag links to app_id 69cd46413dafe6b8c6296994
+- Rechnungspositionen (rechnungspositionen): pos_rechnung[applookup/select], ursprung_leistung[applookup/select], positionsnummer[number], pos_beschreibung[string/textarea], pos_menge[number], pos_einheit[lookup/select], pos_einzelpreis_netto[number], pos_steuersatz[lookup/select], pos_zeilensumme_netto[number], pos_zeilensumme_ust[number], pos_zeilensumme_brutto[number]
+  → pos_rechnung links to app_id 69cd46433af3cc936d88c8cc
+  → ursprung_leistung links to app_id 69cd4642d7b5d8261b3bdd11
